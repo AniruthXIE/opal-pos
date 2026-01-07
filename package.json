@@ -1,0 +1,23 @@
+{
+  "name": "opal-pos",
+  "version": "1.0.0",
+  "description": "Opal-POS - Enterprise Point of Sale System (Monorepo)",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "frontend": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "backend": "cd backend && npm run start:dev",
+    "backend:build": "cd backend && npm run build",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "build": "npm run backend:build && npm run frontend:build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
