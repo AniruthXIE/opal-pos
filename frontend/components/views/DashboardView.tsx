@@ -189,25 +189,28 @@ export function DashboardView({ currentView = 'DASHBOARD', onViewChange }: Dashb
         </div>
 
         {/* Category Breakdown */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-4">สรุปตามหมวดหมู่</h2>
-          <div className="overflow-x-auto">
+        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          <h2 className="text-lg font-bold text-gray-900 p-6 pb-4">สรุปตามหมวดหมู่</h2>
+          <div className="overflow-x-auto px-6 pb-6">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">หมวดหมู่</th>
-                  <th className="text-right py-3 px-4 text-sm font-semibold text-gray-700">จำนวนสินค้า</th>
-                  <th className="text-right py-3 px-4 text-sm font-semibold text-gray-700">สต็อกคงเหลือ</th>
-                  <th className="text-right py-3 px-4 text-sm font-semibold text-gray-700">มูลค่าคงคลัง</th>
+                <tr className="bg-gray-100 border-b-2 border-gray-300">
+                  <th className="text-left py-4 px-6 text-sm font-bold text-gray-900">หมวดหมู่</th>
+                  <th className="text-right py-4 px-6 text-sm font-bold text-gray-900">จำนวนสินค้า</th>
+                  <th className="text-right py-4 px-6 text-sm font-bold text-gray-900">สต็อกคงเหลือ</th>
+                  <th className="text-right py-4 px-6 text-sm font-bold text-gray-900">มูลค่าคงคลัง</th>
                 </tr>
               </thead>
               <tbody>
-                {categoryBreakdown.map((cat) => (
-                  <tr key={cat.name} className="border-b border-gray-100 hover:bg-gray-50">
-                    <td className="py-3 px-4 font-semibold">{categoryLabels[cat.name] || cat.name}</td>
-                    <td className="py-3 px-4 text-right">{cat.count}</td>
-                    <td className="py-3 px-4 text-right">{cat.stock}</td>
-                    <td className="py-3 px-4 text-right font-semibold">฿{cat.value.toFixed(2)}</td>
+                {categoryBreakdown.map((cat, idx) => (
+                  <tr
+                    key={cat.name}
+                    className={`border-b border-gray-100 hover:bg-blue-50 transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+                  >
+                    <td className="py-4 px-6 font-semibold text-gray-900">{categoryLabels[cat.name] || cat.name}</td>
+                    <td className="py-4 px-6 text-right text-gray-900">{cat.count}</td>
+                    <td className="py-4 px-6 text-right text-gray-900">{cat.stock}</td>
+                    <td className="py-4 px-6 text-right font-bold text-gray-900">฿{cat.value.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
